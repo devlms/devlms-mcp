@@ -1,0 +1,24 @@
+{
+  "name": "devlms",
+  "version": "0.1.0",
+  "description": "Find free, tested Moodle plugins and payment gateways for Moodle, with install steps for Moodle 4.5 to 5.3.",
+  "author": {
+    "name": "DevLMS",
+    "url": "https://devlms.com"
+  },
+  "homepage": "https://devlms.com/mcp/",
+  "repository": "https://github.com/devlms/devlms-mcp",
+  "license": "MIT",
+  "keywords": [
+    "moodle",
+    "lms",
+    "plugins",
+    "payments",
+    "education"
+  ],
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://devlms.com/mcp/",
+  "supportUrl": "https://github.com/devlms/devlms-mcp/issues",
+  "privacyPolicyUrl": "https://devlms.com/privacy/",
+  "termsOfServiceUrl": "https://devlms.com/terms/"
+}

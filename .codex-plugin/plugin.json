@@ -1,0 +1,29 @@
+{
+  "name": "devlms",
+  "version": "0.1.0",
+  "description": "Find free, open source Moodle plugins by what they do, get install steps for Moodle 4.5 to 5.3, and find payment gateways that work with Moodle in a given country.",
+  "author": { "name": "DevLMS", "url": "https://devlms.com" },
+  "repository": "https://github.com/devlms/devlms-mcp",
+  "license": "MIT",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "DevLMS",
+    "shortDescription": "Moodle plugins and payment gateways",
+    "longDescription": "Ask for a Moodle feature and get a matching free plugin from DevLMS, with the Moodle versions it supports, its download link and install steps. Ask how to take payments for Moodle courses in a country and get the gateways that work there, with the ones that already have a Moodle plugin first.",
+    "developerName": "DevLMS",
+    "category": "Education",
+    "capabilities": ["Search", "Read"],
+    "websiteURL": "https://devlms.com/mcp/",
+    "supportURL": "https://github.com/devlms/devlms-mcp/issues",
+    "privacyPolicyURL": "https://devlms.com/privacy/",
+    "termsOfServiceURL": "https://devlms.com/terms/",
+    "defaultPrompt": [
+      "Is there a Moodle plugin to download a whole wiki?",
+      "How do I take course payments in Moodle from Algeria?",
+      "Install steps for report_wikidownload on Moodle 5.1"
+    ],
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png"
+  }
+}

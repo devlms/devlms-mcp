@@ -1,0 +1,10 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.devlms/moodle",
+  "title": "DevLMS Moodle plugins",
+  "description": "Find free, tested Moodle plugins and Moodle payment gateways by country, with install steps.",
+  "version": "0.1.0",
+  "websiteUrl": "https://devlms.com/mcp/",
+  "repository": { "url": "https://github.com/devlms/devlms-mcp", "source": "github" },
+  "remotes": [{ "type": "streamable-http", "url": "https://mcp.devlms.com/mcp" }]
+}

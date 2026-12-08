@@ -1,0 +1,11 @@
+{
+  "name": "devlms-mcp",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:data": "python3 scripts/build_catalog.py",
+    "dev": "wrangler dev --port 8788",
+    "test": "node --test test/",
+    "deploy": "wrangler deploy"
+  }
+}

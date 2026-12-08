@@ -1,0 +1,15 @@
+{
+  "name": "devlms",
+  "owner": {
+    "name": "DevLMS",
+    "url": "https://devlms.com"
+  },
+  "plugins": [
+    {
+      "name": "devlms",
+      "source": "./",
+      "description": "Find free, tested Moodle plugins and payment gateways for Moodle, with install steps."
+    }
+  ],
+  "description": "DevLMS: free, tested Moodle plugins and Moodle payment gateways, inside your assistant."
+}

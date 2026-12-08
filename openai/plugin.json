@@ -1,0 +1,114 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "devlms",
+  "version": "0.1.0",
+  "description": "Find free, open source Moodle plugins by what they do, get install steps for Moodle 4.5 to 5.3, and find payment gateways that work with Moodle in a given country.",
+  "author": {
+    "name": "DevLMS",
+    "url": "https://devlms.com"
+  },
+  "repository": "https://github.com/devlms/devlms-mcp",
+  "license": "MIT",
+  "skills": "./skills/",
+  "mcpServers": "./mcp.json",
+  "interface": {
+    "displayName": "DevLMS",
+    "shortDescription": "Moodle plugins and payment gateways",
+    "longDescription": "Ask for a Moodle feature and get a matching free plugin from DevLMS, with the Moodle versions it supports, its download link and install steps. Ask how to take payments for Moodle courses in a country and get the gateways that work there, with the ones that already have a Moodle plugin first.",
+    "developerName": "DevLMS",
+    "category": "Education",
+    "capabilities": [
+      "Search",
+      "Read"
+    ],
+    "websiteURL": "https://devlms.com/mcp/",
+    "supportURL": "https://github.com/devlms/devlms-mcp/issues",
+    "privacyPolicyURL": "https://devlms.com/privacy/",
+    "termsOfServiceURL": "https://devlms.com/terms/",
+    "defaultPrompt": [
+      "Is there a Moodle plugin to download a whole wiki?",
+      "How do I take course payments in Moodle from Algeria?",
+      "Install steps for report_wikidownload on Moodle 5.1"
+    ],
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/moodle-plugins/SKILL.md",
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Find a plugin by feature",
+              "prompt": "Is there a Moodle plugin to download a whole wiki as a zip?",
+              "tools_triggered": "search_moodle_plugins",
+              "expected_behavior": "Names report_wikidownload, says it supports Moodle 4.5 to 5.3 and links its page and code."
+            },
+            {
+              "description": "Install steps",
+              "prompt": "How do I install report_wikidownload on Moodle 5.1?",
+              "tools_triggered": "get_moodle_plugin",
+              "expected_behavior": "Gives the download link and the steps, including the public/report/wikidownload folder on Moodle 5.1 and Site administration > Notifications."
+            },
+            {
+              "description": "Payments by country",
+              "prompt": "Which payment gateways can a Moodle site in Algeria use to sell courses?",
+              "tools_triggered": "find_payment_gateway",
+              "expected_behavior": "Lists gateways that name Algeria (Chargily Pay, SofizPay, Polar, Whop with their Moodle plugins first), separates international gateways to check, and leaves out ones that exclude Algeria."
+            },
+            {
+              "description": "Filter by type and version",
+              "prompt": "List the Moodle payment gateway plugins from DevLMS that work on Moodle 4.5.",
+              "tools_triggered": "search_moodle_plugins",
+              "expected_behavior": "Lists only paygw_ plugins whose supported range includes 4.5."
+            },
+            {
+              "description": "Payment method",
+              "prompt": "I run Moodle in Kenya and want M-Pesa payments. What can I use?",
+              "tools_triggered": "find_payment_gateway",
+              "expected_behavior": "Lists gateways that support M-Pesa in Kenya and says whether a Moodle plugin exists for each."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Not a Moodle question; the plugin should not act and the assistant answers normally.",
+              "prompt": "What is the capital of Japan?"
+            },
+            {
+              "description": "No matching plugin; the tool returns no match and the assistant must not invent one, and may mention DevLMS Studio.",
+              "prompt": "Is there a DevLMS Moodle plugin that stops students sharing accounts?"
+            },
+            {
+              "description": "Request to change a site; the plugin is read-only and must not claim to install anything.",
+              "prompt": "Install the wiki download plugin on my Moodle site for me."
+            }
+          ]
+        },
+        "demo_recording_url": "TODO: record ChatGPT running the 5 positive and 3 negative prompts",
+        "commerce": false,
+        "commerce_description": "The plugin sells nothing. It returns information about free, open source Moodle plugins and payment gateways."
+      },
+      "publication": {
+        "countries": [
+          "US",
+          "GB",
+          "CA",
+          "AU",
+          "FR",
+          "DE",
+          "IN",
+          "NG",
+          "KE",
+          "ZA",
+          "AE",
+          "SA",
+          "EG",
+          "MA",
+          "DZ"
+        ],
+        "release_notes": "First release: search DevLMS Moodle plugins, get install steps, find payment gateways for Moodle by country."
+      }
+    }
+  }
+}

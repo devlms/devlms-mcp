@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "devlms": {
+      "type": "streamable-http",
+      "url": "https://mcp.devlms.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "none"
+          }
+        }
+      }
+    }
+  }
+}

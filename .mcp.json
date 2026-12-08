@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "devlms": {
+      "type": "http",
+      "url": "https://mcp.devlms.com/mcp"
+    }
+  }
+}
