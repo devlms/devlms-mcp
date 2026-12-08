@@ -134,10 +134,11 @@ test("a plugin without a release says the download is the latest code", async ()
   if (!r.structuredContent.release_tag) assert.match(r.content[0].text, /no tagged release/i);
 });
 
-test("a plugin whose latest test run failed says so", async () => {
+test("a failed report upload does not count as failed tests", async () => {
+  // message_ntfy's last CI run failed only in "Publish reports"; its test jobs passed.
   const r = await call("get_moodle_plugin", { component: "message_ntfy" });
-  assert.equal(r.structuredContent.tests_passing, false);
-  assert.match(r.content[0].text, /latest automated test run did not pass/i);
+  assert.equal(r.structuredContent.tests_passing, true);
+  assert.match(r.content[0].text, /automated tests .*pass/i);
 });
 
 test("'Algeria NOT listed' is an exclusion, 'NOT on exclusion list' is not", async () => {

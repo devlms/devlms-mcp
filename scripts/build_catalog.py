@@ -44,6 +44,12 @@ for r in sorted(repos, key=lambda r: r["name"]):
     tag = latest.get("tag_name") or (tags[0]["name"] if tags else None)
     runs = gh(f"repos/devlms/{name}/actions/workflows/ci.yml/runs?branch={r['default_branch']}&per_page=1&status=completed") or {}
     run = (runs.get("workflow_runs") or [{}])[0]
+    tests_ok = run.get("conclusion") == "success"
+    if run.get("id") and not tests_ok:
+        # Judge the test jobs only: a failed report upload to GitHub Pages is not a failed test.
+        jobs = (gh(f"repos/devlms/{name}/actions/runs/{run['id']}/jobs?per_page=100") or {}).get("jobs", [])
+        tests = [j for j in jobs if j["name"] != "Publish reports" and j["conclusion"] != "skipped"]
+        tests_ok = bool(tests) and all(j["conclusion"] == "success" for j in tests)
     zipurl = next((a["browser_download_url"] for a in latest.get("assets", []) if a["name"].endswith(".zip")), None)
     rd = gh(f"repos/devlms/{name}/readme")
     summary = ""
@@ -66,7 +72,7 @@ for r in sorted(repos, key=lambda r: r["name"]):
         "download": zipurl,
         "release_tag": tag,
         "tag_zip": f"{r['html_url']}/archive/refs/tags/{tag}.zip" if tag else None,
-        "ci_passing": run.get("conclusion") == "success",
+        "ci_passing": tests_ok,
         "ci_run": run.get("html_url"),
         "page": pages.get(name, {}).get("url"),
         "install_path": f"{TYPES[ptype]}/{pname}" if ptype in TYPES else None,
